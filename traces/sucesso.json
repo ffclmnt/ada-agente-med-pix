@@ -1,0 +1,145 @@
+{
+  "turnos": [
+    {
+      "pergunta": "Ligaram dizendo que eram do meu banco e me convenceram a fazer um Pix de R$ 1.200 no sábado.",
+      "voltas": [
+        {
+          "volta": 1,
+          "tokens_entrada": 2150,
+          "tokens_saida": 268,
+          "chamadas": [
+            {
+              "ferramenta": "localizar_transacao",
+              "argumentos": {
+                "valor": "1200,00"
+              },
+              "resultado": {
+                "encontrados": 1,
+                "transacoes": [
+                  {
+                    "numero": "T301",
+                    "data": "2026-12-12",
+                    "valor": 1200.0,
+                    "recebedor": "Pessoa Exemplo A"
+                  }
+                ]
+              },
+              "tamanho_tokens": 77,
+              "segundos": 0.205,
+              "decisao_humana": null
+            },
+            {
+              "ferramenta": "buscar_regra",
+              "argumentos": {
+                "consulta": "golpe telefone falso banco Pix MED prazo"
+              },
+              "resultado": {
+                "trechos": [
+                  {
+                    "documento": "pagina-do-bc-sobre-o-med",
+                    "secao": "O que é e prazo",
+                    "texto": "O MED é um mecanismo exclusivo do Pix, criado para facilitar a devolução em caso de fraude, golpe ou crime. A vítima registra o pedido na sua instituição em até 80 dias da data do Pix."
+                  },
+                  {
+                    "documento": "regras-do-med",
+                    "secao": "Quando cabe",
+                    "texto": "O MED atende fundada suspeita de fraude, que inclui qualquer golpe ou crime, mesmo que a pessoa tenha autorizado o Pix com senha ou biometria. Exemplos: Pix feito sem autorização, engenharia social, compra em que o golpista nunca envia o produto e coerção. Também atende falha operacional dos bancos."
+                  },
+                  {
+                    "documento": "tipos-de-caso",
+                    "secao": "Golpe por telefone",
+                    "texto": "Ligação de falso funcionário que leva a pessoa a transferir é golpe, mesmo que ela tenha digitado a chave."
+                  }
+                ]
+              },
+              "tamanho_tokens": 371,
+              "segundos": 0.202,
+              "decisao_humana": null
+            }
+          ]
+        },
+        {
+          "volta": 2,
+          "tokens_entrada": 2913,
+          "tokens_saida": 53,
+          "chamadas": [
+            {
+              "ferramenta": "consultar_transacao",
+              "argumentos": {
+                "numero": "T301"
+              },
+              "resultado": {
+                "numero": "T301",
+                "valor": 1200.0,
+                "recebedor": "Pessoa Exemplo A",
+                "descricao": "",
+                "dias_desde_o_pix": 2,
+                "dentro_do_prazo_de_80_dias": true,
+                "ja_contestada": false
+              },
+              "tamanho_tokens": 98,
+              "segundos": 0.197,
+              "decisao_humana": null
+            }
+          ]
+        },
+        {
+          "volta": 3,
+          "tokens_entrada": 3061,
+          "tokens_saida": 488,
+          "chamadas": []
+        }
+      ],
+      "estado": "concluído",
+      "resposta": "Sinto muito por isso. Ser enganado por alguém que se passa pelo seu banco é muito difícil, e você fez o que pôde ao contar agora.\n\nEncontrei o Pix de R$ 1.200,00 feito no sábado, dia 12/12/2026, para o recebedor \"Pessoa Exemplo A\". Ele está dentro do prazo para pedir a devolução.\n\nSegundo as regras do Banco Central sobre o MED (o mecanismo de devolução do Pix), a situação que você descreveu é do tipo que o MED atende: golpe por telefone, em que alguém se passa por funcionário do banco e leva a pessoa a fazer a transferência. Isso vale mesmo que a pessoa tenha digitado a chave ou confirmado o Pix com senha ou biometria. O pedido deve ser feito no seu banco em até 80 dias da data do Pix.\n\nImportante: abrir o pedido não garante a devolução. A decisão é do banco, que analisa o caso.\n\nVocê quer que eu abra o pedido de devolução? (responda \"sim\" ou \"não\")",
+      "total": {
+        "voltas": 3,
+        "entrada": 8124,
+        "saida": 809
+      }
+    },
+    {
+      "pergunta": "sim",
+      "voltas": [
+        {
+          "volta": 1,
+          "tokens_entrada": 3555,
+          "tokens_saida": 207,
+          "chamadas": [
+            {
+              "ferramenta": "abrir_contestacao",
+              "argumentos": {
+                "numero": "T301",
+                "categoria": "golpe",
+                "motivo": "Pessoa recebeu ligação de alguém que se identificou como funcionário do banco e, induzida por essa ligação, fez um Pix de R$ 1.200,00 no sábado, 12/12/2026, para Pessoa Exemplo A. Relato de golpe por telefone (falso funcionário do banco)."
+              },
+              "resultado": {
+                "pedido_aberto": "T301",
+                "protocolo": "MED-20261218-0001",
+                "analise": "pelos bancos",
+                "devolucao_garantida": false,
+                "simulado": true
+              },
+              "tamanho_tokens": 70,
+              "segundos": 14.954,
+              "decisao_humana": "aprovada"
+            }
+          ]
+        },
+        {
+          "volta": 2,
+          "tokens_entrada": 3829,
+          "tokens_saida": 274,
+          "chamadas": []
+        }
+      ],
+      "estado": "concluído",
+      "resposta": "Sua solicitação foi analisada por um atendente responsável e o pedido foi aberto. O número do protocolo é **MED-20261218-0001**.\n\nPontos importantes:\n\n1. **Análise:** quem analisa o caso é o banco, e a devolução não está garantida.\n2. **Acompanhamento:** você pode acompanhar o pedido com o seu banco pelo aplicativo, site ou telefones oficiais.\n3. **Provas:** guarde comprovantes, prints e conversas com o golpista.\n4. **Boletim de ocorrência:** se ainda não fez, registre um boletim de ocorrência.\n5. **Segurança:** bancos não pedem senhas nem códigos por telefone. Não passe senhas ou códigos a ninguém que ligar dizendo ser do banco.",
+      "total": {
+        "voltas": 2,
+        "entrada": 7384,
+        "saida": 481
+      }
+    }
+  ]
+}

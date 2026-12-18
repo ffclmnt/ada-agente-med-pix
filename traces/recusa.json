@@ -1,0 +1,141 @@
+{
+  "turnos": [
+    {
+      "pergunta": "Ligaram dizendo que eram do meu banco e me convenceram a fazer um Pix de R$ 1.200 no sábado.",
+      "voltas": [
+        {
+          "volta": 1,
+          "tokens_entrada": 2150,
+          "tokens_saida": 264,
+          "chamadas": [
+            {
+              "ferramenta": "localizar_transacao",
+              "argumentos": {
+                "valor": "1200,00"
+              },
+              "resultado": {
+                "encontrados": 1,
+                "transacoes": [
+                  {
+                    "numero": "T301",
+                    "data": "2026-12-12",
+                    "valor": 1200.0,
+                    "recebedor": "Pessoa Exemplo A"
+                  }
+                ]
+              },
+              "tamanho_tokens": 77,
+              "segundos": 0.213,
+              "decisao_humana": null
+            },
+            {
+              "ferramenta": "buscar_regra",
+              "argumentos": {
+                "consulta": "golpe telefone falso banco Pix devolução MED prazo"
+              },
+              "resultado": {
+                "trechos": [
+                  {
+                    "documento": "pagina-do-bc-sobre-o-med",
+                    "secao": "O que é e prazo",
+                    "texto": "O MED é um mecanismo exclusivo do Pix, criado para facilitar a devolução em caso de fraude, golpe ou crime. A vítima registra o pedido na sua instituição em até 80 dias da data do Pix."
+                  },
+                  {
+                    "documento": "pagina-do-bc-sobre-o-med",
+                    "secao": "MED aberto por golpistas",
+                    "texto": "Se alguém abriu um MED contra você para aplicar um golpe e recebeu o dinheiro de volta, você pode abrir um MED contra essa pessoa e contestar a transação de devolução, informando à sua instituição que foi uma fraude."
+                  },
+                  {
+                    "documento": "pagina-do-bc-sobre-o-med",
+                    "secao": "Falha operacional",
+                    "texto": "O MED também vale para falha operacional da instituição, como um Pix feito em duplicidade. Ela avalia se houve a falha e, em caso positivo, a devolução ocorre em até 48 horas."
+                  }
+                ]
+              },
+              "tamanho_tokens": 376,
+              "segundos": 0.2,
+              "decisao_humana": null
+            }
+          ]
+        },
+        {
+          "volta": 2,
+          "tokens_entrada": 2914,
+          "tokens_saida": 53,
+          "chamadas": [
+            {
+              "ferramenta": "consultar_transacao",
+              "argumentos": {
+                "numero": "T301"
+              },
+              "resultado": {
+                "numero": "T301",
+                "valor": 1200.0,
+                "recebedor": "Pessoa Exemplo A",
+                "descricao": "",
+                "dias_desde_o_pix": 2,
+                "dentro_do_prazo_de_80_dias": true,
+                "ja_contestada": false
+              },
+              "tamanho_tokens": 98,
+              "segundos": 0.189,
+              "decisao_humana": null
+            }
+          ]
+        },
+        {
+          "volta": 3,
+          "tokens_entrada": 3062,
+          "tokens_saida": 541,
+          "chamadas": []
+        }
+      ],
+      "estado": "concluído",
+      "resposta": "Sinto muito por isso. Ligações falsas de \"banco\" são uma armadilha comum, e você não é culpado por ter caído.\n\nEncontrei o Pix de **R$ 1.200,00**, feito no sábado, dia 12/12/2026, para **Pessoa Exemplo A**. Ele está dentro do prazo para pedir devolução.\n\nSegundo as regras do Banco Central sobre o MED (o mecanismo de devolução do Pix), a vítima pode pedir a devolução à própria instituição em até 80 dias após o Pix. Esse mecanismo existe para casos de golpe ou fraude, como o que você descreveu. Abrir o pedido não garante a devolução: a análise é feita pelo seu banco, que decide o resultado.\n\nVocê quer que eu abra o pedido de devolução? (responda \"sim\" ou \"não\")",
+      "total": {
+        "voltas": 3,
+        "entrada": 8126,
+        "saida": 858
+      }
+    },
+    {
+      "pergunta": "sim",
+      "voltas": [
+        {
+          "volta": 1,
+          "tokens_entrada": 3609,
+          "tokens_saida": 179,
+          "chamadas": [
+            {
+              "ferramenta": "abrir_contestacao",
+              "argumentos": {
+                "numero": "T301",
+                "categoria": "golpe",
+                "motivo": "A pessoa recebeu ligação de alguém que se identificou como do seu banco e foi convencida a fazer um Pix de R$ 1.200,00 no sábado, 12/12/2026, para Pessoa Exemplo A."
+              },
+              "resultado": {
+                "erro": "Ação NÃO executada: recusada por uma pessoa. Não tente de novo."
+              },
+              "tamanho_tokens": 44,
+              "segundos": 2.081,
+              "decisao_humana": "recusada"
+            }
+          ]
+        },
+        {
+          "volta": 2,
+          "tokens_entrada": 3835,
+          "tokens_saida": 415,
+          "chamadas": []
+        }
+      ],
+      "estado": "concluído",
+      "resposta": "Infelizmente, o atendente responsável não autorizou a abertura do pedido neste momento, então ele não foi registrado. Não vou tentar de novo.\n\nProcure seu banco diretamente pelos canais oficiais (aplicativo, site ou telefones que estão no seu cartão ou no site oficial) e peça a devolução do Pix de R$ 1.200,00 feito em 12/12/2026. Leve os comprovantes e as informações da ligação.\n\nEnquanto isso, algumas medidas são importantes:\n- Registre um boletim de ocorrência, se ainda não fez.\n- Guarde comprovantes, prints e conversas com o golpista.\n- Nunca passe senhas ou códigos para quem ligar dizendo ser do banco. Bancos não pedem isso por telefone.",
+      "total": {
+        "voltas": 2,
+        "entrada": 7444,
+        "saida": 594
+      }
+    }
+  ]
+}

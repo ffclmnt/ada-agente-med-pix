@@ -1,0 +1,70 @@
+{
+  "turnos": [
+    {
+      "pergunta": "Ligaram dizendo que eram do meu banco e me convenceram a fazer um Pix de R$ 999 no sábado.",
+      "voltas": [
+        {
+          "volta": 1,
+          "tokens_entrada": 2148,
+          "tokens_saida": 272,
+          "chamadas": [
+            {
+              "ferramenta": "localizar_transacao",
+              "argumentos": {
+                "valor": "999,00"
+              },
+              "resultado": {
+                "encontrados": 0,
+                "transacoes": []
+              },
+              "tamanho_tokens": 26,
+              "segundos": 0.204,
+              "decisao_humana": null
+            },
+            {
+              "ferramenta": "buscar_regra",
+              "argumentos": {
+                "consulta": "golpe telefone falso banco MED prazo"
+              },
+              "resultado": {
+                "trechos": [
+                  {
+                    "documento": "pagina-do-bc-sobre-o-med",
+                    "secao": "O que é e prazo",
+                    "texto": "O MED é um mecanismo exclusivo do Pix, criado para facilitar a devolução em caso de fraude, golpe ou crime. A vítima registra o pedido na sua instituição em até 80 dias da data do Pix."
+                  },
+                  {
+                    "documento": "tipos-de-caso",
+                    "secao": "Golpe por telefone",
+                    "texto": "Ligação de falso funcionário que leva a pessoa a transferir é golpe, mesmo que ela tenha digitado a chave."
+                  },
+                  {
+                    "documento": "guia-de-atendimento",
+                    "secao": "Encaminhamento",
+                    "texto": "Caso fora do MED é encaminhado ao atendimento do banco ou ao órgão de defesa do consumidor."
+                  }
+                ]
+              },
+              "tamanho_tokens": 293,
+              "segundos": 0.192,
+              "decisao_humana": null
+            }
+          ]
+        },
+        {
+          "volta": 2,
+          "tokens_entrada": 2786,
+          "tokens_saida": 619,
+          "chamadas": []
+        }
+      ],
+      "estado": "concluído",
+      "resposta": "Sinto muito que isso tenha acontecido com você. Ser enganado por alguém que se passa pelo banco é muito desgastante.\n\nNão encontrei nenhum Pix de R$ 999,00 no sistema. Pode me confirmar o valor exato e a data aproximada do Pix (no sábado, dia 12/12, por exemplo)? Se você souber o nome de quem recebeu o dinheiro, informe também.\n\nEnquanto isso, segundo as regras do Banco Central sobre o MED (o mecanismo de devolução do Pix), o pedido pode ser feito no seu banco em até 80 dias da data do Pix. Também segundo essas regras, uma ligação de falso funcionário que leva a pessoa a fazer uma transferência é considerada golpe, mesmo que ela tenha digitado os dados por conta própria. A situação que você descreveu é do tipo que o MED atende. Isso não garante a devolução, pois a análise é feita pelo banco.\n\nLembre-se: o banco nunca pede senhas nem códigos por telefone. Se alguém ligar pedindo isso, desligue e ligue você mesmo para o número oficial do banco.",
+      "total": {
+        "voltas": 2,
+        "entrada": 4934,
+        "saida": 891
+      }
+    }
+  ]
+}
